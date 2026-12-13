@@ -25,6 +25,7 @@ for(const shot of document.querySelectorAll('.shot')) shot.onclick=e=>{
   if(!zoomShot.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();
   const image=zoomShot.querySelector('img');
+  zoomShot.classList.toggle("wide-shot",!!shot.closest(".pip-rescue"));
   image.src=shot.href;image.alt=shot.querySelector('img').alt;
   zoomShot.showModal();
 };

@@ -42,3 +42,45 @@ body:has(.access[open],.zoom-shot[open]){overflow:hidden}
  .shot{width:30%}
  .lights{font-size:13px;padding:9px 12px}
 }
+
+/* Pip's coloring screens and landscape mini-game */
+.color-screens{grid-column:1/-1;padding:clamp(20px,2.5vw,32px) 6%;border-top:1px solid var(--edge);background:#071b374d}
+.color-screens h4{font:700 clamp(19px,1.65vw,24px)/1.2 system-ui,sans-serif;letter-spacing:-.025em;color:#fff6dc;margin:0 0 18px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(9px,1.25vw,18px)}
+.frames figure{margin:0;text-align:center}
+.frames .shot{width:100%;max-width:220px;margin:0 auto 12px;aspect-ratio:608/1080;box-shadow:0 0 0 2px #def2ff7a,0 7px 18px #030e2f6b}
+.animals-screens .shot{aspect-ratio:432/806}
+.frames figcaption{font-size:clamp(14px,1.22vw,17px);color:var(--accent,#a4f9dd);font-weight:700;line-height:1.25;text-wrap:balance}
+.frames figure p{font-size:16px;margin:8px auto 0;max-width:255px}
+.wrap .color-screens{background:linear-gradient(135deg,#104e55f5,#0a2647f5);border:1px solid var(--edge);border-radius:26px;margin:30px auto;padding:clamp(20px,3vw,36px)}
+.wrap .appliances-screens{background:linear-gradient(135deg,#633345f5,#242450f5);--accent:#ffda91}
+.wrap .color-screens h2{margin-bottom:26px}
+.wrap .frames figcaption{font-size:clamp(16px,1.9vw,22px)}
+.pip-rescue{display:grid;grid-template-columns:49% 1fr;align-items:center;gap:4%;padding:clamp(20px,2.6vw,32px);background:radial-gradient(ellipse at 95% 0,#843d4e88,transparent 70%),linear-gradient(125deg,#522344,#192149);border-radius:28px;border:1px solid #ffc98369;margin-top:26px}
+.pip-rescue .shot{width:100%;max-width:none;aspect-ratio:16/9;border-radius:17px;box-shadow:0 0 0 2px #ffe6c17a,0 7px 18px #1708216b}
+.pip-rescue span{color:#ffda91;font:700 15px/1.35 system-ui,sans-serif}
+.pip-rescue :is(h2,h3){font-size:clamp(28px,3.1vw,43px);margin:9px 0 14px;letter-spacing:-.04em;color:#fff6dc}
+.pip-rescue p{color:#fbf2ff;font:400 clamp(16px,1.42vw,19px)/1.5 system-ui,sans-serif;margin:0;text-wrap:pretty}
+.pip-rescue p+p{margin-top:12px}
+dialog.zoom-shot.wide-shot{max-width:96vw}
+.zoom-shot.wide-shot img{width:min(94vw,156dvh,1440px);aspect-ratio:16/9}
+@media(min-width:671px) and (max-width:1000px){
+ .game .color-screens{padding-inline:5%}
+ .game .frames .shot{max-width:178px}
+}
+@media(max-width:800px){
+ .pip-rescue{grid-template-columns:1fr;gap:20px}
+ .wrap .frames{grid-template-columns:1fr;gap:22px}
+ .wrap .frames figure{display:grid;text-align:left;align-items:center;grid-template-columns:33% 1fr;column-gap:7%}
+ .wrap .frames .shot{grid-row:1/3;max-width:136px;margin-bottom:0}
+ .wrap .frames figcaption{font-size:20px;align-self:end}
+ .wrap .frames figure p{align-self:start;margin-inline:0}
+}
+@media(max-width:670px){
+ #coloring .pip-rescue{max-width:490px;margin-inline:auto}
+ .frames .shot{border-radius:10px}
+ .frames .shot:after{font-size:14px;padding-inline:4px}
+ .game .frames figcaption{font-size:clamp(12px,3.55vw,15px)}
+}
+.appliance-game .info p a{color:#ffda91;text-decoration:underline;text-underline-offset:3px}
+.frames .shot:after{bottom:14%}

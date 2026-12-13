@@ -343,6 +343,8 @@ nav .lang:hover{background:#155273}
 <div class="actions"><a class="store" aria-label="Little Coloring Animals on Google Play" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_animals&amp;utm_source=studio_site&amp;utm_campaign=catalog_en">Google Play</a>
 <a class="about" aria-label="About Little Coloring Animals" href="animals/index.html">About</a></div>
 </div>
+<section class="color-screens animals-screens">
+    <h4>Inside the app</h4><div class="frames"><figure><a class="shot" href="assets/numbers.webp" aria-label="Enlarge screenshot · Ginger kitten with a pink heart and numbered ears"><img loading="lazy" src="assets/numbers.webp" alt="Ginger kitten with a pink heart and numbered ears"></a><figcaption>By number</figcaption></figure><figure><a class="shot" href="assets/reveal.webp" aria-label="Enlarge screenshot · An owl with its feathers partly revealed"><img loading="lazy" src="assets/reveal.webp" alt="An owl with its feathers partly revealed"></a><figcaption>Magic brush</figcaption></figure><figure><a class="shot" href="assets/glow.webp" aria-label="Enlarge screenshot · A lion with a glowing mane on a dark canvas"><img loading="lazy" src="assets/glow.webp" alt="A lion with a glowing mane on a dark canvas"></a><figcaption>Neon</figcaption></figure></div></section>
 </article>
 <article class="game appliance-game" aria-labelledby="appliances-title">
 <div class="gallery">
@@ -353,12 +355,17 @@ nav .lang:hover{background:#155273}
 </button></div>
 <div class="info">
 <h3 id="appliances-title">Little Coloring <em>Appliances</em></h3>
-<p>Paint a fridge and see how it looks in the kitchen. What color would you choose for the robot vacuum?</p>
+<p>Paint a fridge and see how it looks in the kitchen. Then <a href="#rescue-pip">rescue Pip in the mini-game</a>.</p>
 <div class="actions"><a class="store" aria-label="Little Coloring Appliances on Google Play" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_home_appliances&amp;utm_source=studio_site&amp;utm_campaign=catalog_en">Google Play</a>
 <a class="about" aria-label="About Little Coloring Appliances" href="appliances/index.html">About</a></div>
 </div>
+<section class="color-screens appliances-screens">
+    <h4>Inside the app</h4><div class="frames"><figure><a class="shot" href="assets/palette.webp" aria-label="Enlarge screenshot · A smiling blue fridge above a row of paint colors"><img loading="lazy" src="assets/palette.webp" alt="A smiling blue fridge above a row of paint colors"></a><figcaption>Palette</figcaption></figure><figure><a class="shot" href="assets/finished.webp" aria-label="Enlarge screenshot · The painted fridge with other appliances in a sunny kitchen"><img loading="lazy" src="assets/finished.webp" alt="The painted fridge with other appliances in a sunny kitchen"></a><figcaption>Kitchen</figcaption></figure><figure><a class="shot" href="assets/kettle.webp" aria-label="Enlarge screenshot · Purple neon kettle with a pink heart"><img loading="lazy" src="assets/kettle.webp" alt="Purple neon kettle with a pink heart"></a><figcaption>Neon</figcaption></figure></div></section>
 </article>
 </div>
+<section class="pip-rescue" id="rescue-pip">
+    <a class="shot" href="assets/rescue.webp" aria-label="Enlarge screenshot · Restoring color to a toaster with the magic brush"><img loading="lazy" src="assets/rescue.webp" alt="Restoring color to a toaster with the magic brush"></a>
+    <div><span>Mini-game in Little Coloring: Appliances</span><h3>Rescue Pip</h3><p>Pip has vanished and the house has lost its colors. Jump onto the kitchen counter and use the magic brush on the toaster. Follow the clues through six rooms to find the little dragon.</p></div></section>
 <div class="resources">
 <section class="letter" id="print"><img src="assets/cat.svg" alt="Kitten with a heart"><div><h2>Ready for paper?</h2><p>Print a picture and grab your pencils. One person picks a color and the other colors in. Now swap!</p><a href="print/index.html">Choose a printable →</a></div><img src="assets/fish.svg" alt="Three fish"></section>
 <section id="parents"><h2>Coloring games · For parents</h2><p>Both coloring games work without a camera. To add a portrait to a story, you can allow camera access. Photos are processed on your device. Both games contain ads.</p></section>
@@ -408,6 +415,7 @@ for(const shot of document.querySelectorAll('.shot')) shot.onclick=e=>{
   if(!zoomShot.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();
   const image=zoomShot.querySelector('img');
+  zoomShot.classList.toggle("wide-shot",!!shot.closest(".pip-rescue"));
   image.src=shot.href;image.alt=shot.querySelector('img').alt;
   zoomShot.showModal();
 };

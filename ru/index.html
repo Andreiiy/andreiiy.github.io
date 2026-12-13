@@ -343,6 +343,8 @@ nav .lang:hover{background:#155273}
 <div class="actions"><a class="store" aria-label="Раскраски с животными в Google Play" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_animals&amp;utm_source=studio_site&amp;utm_campaign=catalog_ru">Google Play</a>
 <a class="about" aria-label="Об игре с животными" href="../ru/animals/index.html">Об игре</a></div>
 </div>
+<section class="color-screens animals-screens">
+    <h4>Экраны приложения</h4><div class="frames"><figure><a class="shot" href="../assets/numbers.webp" aria-label="Увеличить скриншот · Рыжий котёнок с розовым сердцем и цифрами на ушках"><img loading="lazy" src="../assets/numbers.webp" alt="Рыжий котёнок с розовым сердцем и цифрами на ушках"></a><figcaption>По номерам</figcaption></figure><figure><a class="shot" href="../assets/reveal.webp" aria-label="Увеличить скриншот · Сова с частично раскрашенными перьями"><img loading="lazy" src="../assets/reveal.webp" alt="Сова с частично раскрашенными перьями"></a><figcaption>Волшебная кисть</figcaption></figure><figure><a class="shot" href="../assets/glow.webp" aria-label="Увеличить скриншот · Лев со светящейся гривой на тёмном фоне"><img loading="lazy" src="../assets/glow.webp" alt="Лев со светящейся гривой на тёмном фоне"></a><figcaption>Неон</figcaption></figure></div></section>
 </article>
 <article class="game appliance-game" aria-labelledby="appliances-title">
 <div class="gallery">
@@ -353,12 +355,17 @@ nav .lang:hover{background:#155273}
 </button></div>
 <div class="info">
 <h3 id="appliances-title">Раскраски <em>с техникой</em></h3>
-<p>Раскрасьте холодильник и посмотрите, как он выглядит на кухне. А какой цвет выберете для робота-пылесоса?</p>
+<p>Раскрасьте холодильник и посмотрите, как он выглядит на кухне. А затем отправляйтесь <a href="#rescue-pip">спасать Пипа в мини-игре</a>.</p>
 <div class="actions"><a class="store" aria-label="Раскраски с техникой в Google Play" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_home_appliances&amp;utm_source=studio_site&amp;utm_campaign=catalog_ru">Google Play</a>
 <a class="about" aria-label="Об игре с техникой" href="../ru/appliances/index.html">Об игре</a></div>
 </div>
+<section class="color-screens appliances-screens">
+    <h4>Экраны приложения</h4><div class="frames"><figure><a class="shot" href="../assets/palette.webp" aria-label="Увеличить скриншот · Голубой холодильник с улыбкой и палитра красок"><img loading="lazy" src="../assets/palette.webp" alt="Голубой холодильник с улыбкой и палитра красок"></a><figcaption>Палитра</figcaption></figure><figure><a class="shot" href="../assets/finished.webp" aria-label="Увеличить скриншот · Раскрашенный холодильник рядом с другими приборами на солнечной кухне"><img loading="lazy" src="../assets/finished.webp" alt="Раскрашенный холодильник рядом с другими приборами на солнечной кухне"></a><figcaption>На кухне</figcaption></figure><figure><a class="shot" href="../assets/kettle.webp" aria-label="Увеличить скриншот · Фиолетовый неоновый чайник с розовым сердечком"><img loading="lazy" src="../assets/kettle.webp" alt="Фиолетовый неоновый чайник с розовым сердечком"></a><figcaption>Неон</figcaption></figure></div></section>
 </article>
 </div>
+<section class="pip-rescue" id="rescue-pip">
+    <a class="shot" href="../assets/rescue.webp" aria-label="Увеличить скриншот · Герой с волшебной кистью возвращает цвет тостеру на кухне"><img loading="lazy" src="../assets/rescue.webp" alt="Герой с волшебной кистью возвращает цвет тостеру на кухне"></a>
+    <div><span>Мини-игра в «Раскрасках с техникой»</span><h3>Спасти Пипа</h3><p>Пип пропал, а дом потерял краски. Запрыгните на кухонную столешницу и расколдуйте тостер волшебной кистью. Исследуйте шесть комнат и по подсказкам найдите дракончика.</p></div></section>
 <div class="resources">
 <section class="letter" id="print"><img src="../assets/cat.svg" alt="Котёнок с сердечком"><div><h2>Отложим телефон?</h2><p>Распечатайте рисунок и разложите карандаши. Один выбирает цвет, другой раскрашивает. А теперь поменяйтесь!</p><a href="../ru/print/index.html">Выбрать раскраску для печати →</a></div><img src="../assets/fish.svg" alt="Три рыбки"></section>
 <section id="parents"><h2>Родителям о раскрасках</h2><p>Обе раскраски работают без камеры. Если вы захотите добавить портрет в сказку, приложение попросит разрешение на съёмку. Фото обрабатывается на устройстве. В обеих раскрасках есть реклама.</p></section>
@@ -408,6 +415,7 @@ for(const shot of document.querySelectorAll('.shot')) shot.onclick=e=>{
   if(!zoomShot.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();
   const image=zoomShot.querySelector('img');
+  zoomShot.classList.toggle("wide-shot",!!shot.closest(".pip-rescue"));
   image.src=shot.href;image.alt=shot.querySelector('img').alt;
   zoomShot.showModal();
 };
