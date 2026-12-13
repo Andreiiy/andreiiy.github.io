@@ -88,7 +88,7 @@ header .wrap,nav{gap:20px}
 @media(max-width:720px){
 header .wrap{flex-wrap:wrap;gap:10px;justify-content:space-between;padding:13px 0 8px}
 nav{order:3;width:100%;justify-content:space-around;gap:6px}nav a{padding:8px 0;font-size:15px}
-.brand{font-size:19px}.brand svg{width:32px}
+.brand{font-size:19px}.brand img{width:38px;height:38px}
 .intro{padding:28px 0}.intro h1{font-size:clamp(32px,7vw,46px)}
 .stars{width:.95em;left:-.76em;top:0}.stars:last-child{right:-.75em;top:auto;bottom:0}
 .intro p{max-width:400px}
@@ -111,3 +111,7 @@ body:has(.sheet){background:white;margin:0}
 main.wrap:has(.sheet){width:100%;margin:0}
 .sheet{width:100%;height:90vh;max-height:245mm;object-fit:contain;margin:0;padding:0}
 }
+
+.brand img{border-radius:25%}
+body{background:radial-gradient(ellipse 45% 38% at 0 27%,#e9f9e5,transparent),radial-gradient(ellipse 45% 40% at 100% 34%,#eceaff,transparent),#fff9ee}
+@media print{body{background:white}}
