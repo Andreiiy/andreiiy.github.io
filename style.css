@@ -144,3 +144,6 @@ main.wrap:has(.sheet){width:100%;margin:0}
  .feature p{font-size:17px}
  }
 }
+
+.feature .art.lumi{background-image:url(assets/dusk.webp)}
+.feature .art.restored{background-image:url(assets/village.webp)}
