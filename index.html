@@ -50,8 +50,6 @@ button:hover{transform:translateY(-3px)}
 :focus-visible{outline:3px solid #f5745c;outline-offset:4px}
 .spark{position:absolute;font-size:24px;color:var(--sun);text-shadow:0 0 12px #ffd977}
 .light .spark{filter:drop-shadow(0 0 13px gold)}
-.ribbon{position:absolute;left:0;bottom:0;width:100%;height:26px}
-main{background:radial-gradient(ellipse 48% 27% at 2% 44%,#e7f8df,transparent),radial-gradient(ellipse 47% 26% at 100% 44%,#e9e5ff,transparent),var(--paper)}
 .space{padding:38px 0}
 @media(min-width:1720px){.world{min-height:37vw}.hero{max-width:460px}.lumi{right:7%}.pip{left:6%}}
 @media(min-width:761px) and (max-width:970px){.world{min-height:410px}.hero{width:27%}.pip{left:1%}.lumi{right:0}.copy p{max-width:89%}}
@@ -203,6 +201,59 @@ nav .lang:hover{background:#ffecb8;text-decoration:none}
 @media(max-width:340px){nav .parents-link{display:none}}
 
 
+/* Keep the woods behind the whole catalog as well as behind the navigation. */
+body{background:#071b40;color:#fff6df}
+header{position:relative;isolation:isolate;background:linear-gradient(90deg,#061832de,#08265488,#061832eb),url(assets/forest.webp) center 10%/cover;border-bottom:1px solid #81d7ed35;box-shadow:0 0 0 100vmax #061935;clip-path:inset(0 -100vmax)}
+.logo i{color:#6ee9c0}
+.logo img{box-shadow:0 0 0 1px #c1beff66,0 3px 18px #070b30}
+nav .parents-link{background:#ffcd68;color:#122444}
+nav .lang{border-color:#b4e9ff88;background:#163459}
+nav .lang:hover{background:#155273}
+.world{background:#0b2046;mask-image:linear-gradient(#000 93%,transparent 100%)}
+.forest{position:relative;isolation:isolate;margin-top:-42px;padding-top:42px}
+.forest:before,.forest:after{content:"";position:absolute;z-index:-1;left:0;width:100%;height:56%;pointer-events:none;background:url(assets/forest.webp) center/100% 100% no-repeat}
+.forest:before{top:0;mask-image:linear-gradient(transparent,#000 5%,#000 83%,transparent)}
+.forest:after{bottom:0;mask-image:linear-gradient(transparent,#000 20%)}
+.space{width:min(86%,1200px);padding-top:29px}
+#games>h2{color:#fff6de;text-shadow:0 3px 12px #030d26}
+.game{--base:#104e55;--tint:#0a3549;--accent:#76f4c9;--edge:#5be9cd63;--shadow:#020c2666}
+.appliance-game{--base:#6a3243;--tint:#432442;--accent:#ffca75;--edge:#ffbb8061}
+.lumi-game{--base:#383372;--tint:#1b2150;--accent:#c8baff;--edge:#ad9fff80}
+.info h3{color:#fffbf2}
+.info p{color:#f4f5fe}
+.actions .store{color:#0b1e39}
+#games .thumb{border-color:#fffbf0}
+.beacon{border:1px solid #55cee94d}
+.letter{color:#fff3cf;background:radial-gradient(ellipse at 95% 20%,#67499c,transparent 66%),linear-gradient(115deg,#164d6b,#20204f);border:1px solid #9cdfef44}
+.letter p{color:#edf5ff}
+.letter a,#parents a,#support a{color:#ffda85}
+#parents{background:#041b3ccf;border:1px solid #c5f2ff42;border-radius:26px;margin:36px 0 0;padding:32px 4%;backdrop-filter:blur(7px)}
+#parents h2{font-size:32px;margin-bottom:14px}
+#parents p{max-width:850px;color:#e2efff}
+#support{border-color:#92dcff44;background:#04142ee3;width:100%;padding-inline:max(7%,calc((100% - 1200px)/2));color:#ecf6ff}
+#support h2{color:#fff1c6}
+#support small{color:#c3d1e6}
+@media(max-width:1190px){.space{width:91%}}
+@media(max-width:760px){
+ .world{background:linear-gradient(#092044a8,#0d1f46dd 42%,#112244ea),url(assets/forest.webp) top/100% 68% no-repeat,#102243}
+ .forest{background:transparent}
+ .forest:before,.forest:after{height:100%;width:55%;background-size:auto 100svh;background-repeat:repeat-y;top:0}
+ .forest:before{background-position:left top;mask-image:linear-gradient(90deg,#000,transparent)}
+ .forest:after{left:auto;right:0;background-position:right top;mask-image:linear-gradient(-90deg,#000,transparent)}
+ .forest:before,.forest:after{background-attachment:scroll}
+ .space{width:89%;padding-top:16px}
+ #parents{padding:24px 7%;margin-top:26px}
+ #support{padding:32px 6%}
+ .scene{mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent)}
+ .letter{padding-inline:7%}
+}
+@media(max-width:365px){.space{width:92%}}
+@media(min-width:761px) and (max-width:1000px){.forest:before,.forest:after{background-size:100% 100%}}
+@media(max-width:760px){
+ .forest{mask-image:linear-gradient(transparent,#000 54px)}
+ .forest:before,.forest:after{background-image:linear-gradient(#071b40,transparent 6%,transparent 94%,#071b40),url(assets/forest.webp)}
+}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body id="top">
 <header><a class="logo" href="#top"><img src="assets/touch.png" alt=""><div>Pip <i>&amp;</i> Lumi<small>Games</small></div></a>
@@ -218,9 +269,8 @@ nav .lang:hover{background:#ffecb8;text-decoration:none}
 <h1>Color the day.<span>Light the night.</span></h1>
 <p id="story" aria-live="polite">Pip has a paintbrush. Lumi has a lantern. Which will you try first?</p>
 <div class="buttons"><button aria-pressed="false" data-state="color">Add color</button><button aria-pressed="false" data-state="light">Light the windows</button></div></div>
-<svg class="ribbon" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff9ee" d="M0 13Q210 47 420 17T780 16Q900 38 1000 10V40H0Z"/></svg>
 </section>
-<div class="space">
+<div class="forest"><div class="space">
 <section id="games" aria-labelledby="gtitle">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="rays" viewBox="0 0 50 48" fill="none" stroke-linecap="round" stroke-width="6"><path stroke="#ed8654" d="m18 6 15 11"/><path stroke="#ffc148" d="m4 26 24 1"/><path stroke="#16a185" d="m18 44 15-8"/></symbol>
@@ -289,11 +339,12 @@ nav .lang:hover{background:#ffecb8;text-decoration:none}
 <details><summary>Three new puzzles</summary><div class="beacon-puzzles"><div><h3>Dark Chains</h3><p>Turn the rings until the gaps line up with the latches and set the trapped fireflies free.</p></div><div><h3>Crystal Pillars</h3><p>Move crystals between pillars. Gather each color on its own pillar to clear a path for the boat.</p></div><div><h3>Firefly Flow</h3><p>Choose which line of fireflies to release first. Each firefly lights a matching tile to reveal part of a hidden picture.</p></div></div></details>
 </section>
 <section class="letter" id="print"><img src="assets/cat.svg" alt="Kitten with a heart"><div><h2>Ready for paper?</h2><p>Print a picture and grab your pencils. One person picks a color and the other colors in. Now swap!</p><a href="print/index.html">Choose a printable →</a></div><img src="assets/fish.svg" alt="Three fish"></section>
-<section id="parents" style="padding:42px 0 10px;max-width:785px"><h2>For parents</h2><p>Coloring needs no camera. With an adult’s permission, you can take a portrait for a story. All three released games contain ads. Lumi and the Guiding Light also offers in-app purchases.</p><p style="margin-top:16px"><a href="#support" style="text-decoration:underline">Game policies and support →</a></p></section>
-</div></main>
+<section id="parents"><h2>For parents</h2><p>Coloring needs no camera. With an adult’s permission, you can take a portrait for a story. All three released games contain ads. Lumi and the Guiding Light also offers in-app purchases.</p><p style="margin-top:16px"><a href="#support" style="text-decoration:underline">Game policies and support →</a></p></section>
+</div>
 <footer id="support"><div class="wrap"><section><h2>Support</h2><p>Parents can email the game name, phone model and a short description of the problem. Please leave out children’s photos and personal details.</p><a href="mailto:tatarenkoandrei7@gmail.com">tatarenkoandrei7@gmail.com</a></section><section><h2>Game policies</h2>
 <div class='policy'><b>Little Coloring: Animals</b> <a href="https://andreiiy.github.io/little-coloring-privacy/">Privacy policy</a> · <a href="https://andreiiy.github.io/little-coloring-privacy/terms/">Terms of use</a></div><div class='policy'><b>Little Coloring: Appliances</b> <a href="https://andreiiy.github.io/little-coloring-privacy/home-appliances/">Privacy policy</a> · <a href="https://andreiiy.github.io/little-coloring-privacy/terms/">Terms of use</a></div><div class='policy'><b>Lumi and the Guiding Light</b> <a href="https://andreiiy.github.io/little-coloring-privacy/little-lights/">Privacy policy</a> · <a href="https://andreiiy.github.io/little-coloring-privacy/little-lights/terms/">Terms of use</a></div></section>
 <small>© Andrei Tatarenko · Hosted by <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages, which logs IP addresses for security</a>.</small></div></footer>
+</div></main>
 <script>
 const world=document.querySelector('.world'),story=document.querySelector('#story'),initial=story.textContent;
 for(const b of document.querySelectorAll('.buttons [data-state]'))b.onclick=()=>{
@@ -376,6 +427,5 @@ for(const article of document.querySelectorAll('.game')){
 }
 
 </script>
-
 <script>if(location.protocol.startsWith('http'))for(const a of document.links)if(a.origin===location.origin && a.pathname.endsWith('/index.html') && !a.hash)a.href=a.href.slice(0,-10)</script>
 </body></html>
