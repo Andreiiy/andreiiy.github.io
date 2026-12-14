@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coloring games and puzzles for Android · Pip &amp; Lumi Games</title><meta name="description" content="Explore coloring games for kids with Pip and story-driven puzzles for adults with Lumi.">
-<link rel="canonical" href="https://andreiiy.github.io/"><link rel="alternate" hreflang="en" href="https://andreiiy.github.io/"><link rel="alternate" hreflang="ru" href="https://andreiiy.github.io/ru/"><link rel="alternate" hreflang="x-default" href="https://andreiiy.github.io/">
+<link rel="canonical" href="https://andreiiy.github.io/"><link rel="alternate" hreflang="en" href="https://andreiiy.github.io/"><link rel="alternate" hreflang="ru" href="https://andreiiy.github.io/ru/"><link rel="alternate" hreflang="uk" href="https://andreiiy.github.io/uk/"><link rel="alternate" hreflang="es" href="https://andreiiy.github.io/es/"><link rel="alternate" hreflang="pt-BR" href="https://andreiiy.github.io/pt/"><link rel="alternate" hreflang="he" href="https://andreiiy.github.io/he/"><link rel="alternate" hreflang="hi" href="https://andreiiy.github.io/hi/"><link rel="alternate" hreflang="id" href="https://andreiiy.github.io/id/"><link rel="alternate" hreflang="x-default" href="https://andreiiy.github.io/">
 <meta property="og:title" content="Coloring games and puzzles for Android"><meta property="og:type" content="website"><meta property="og:url" content="https://andreiiy.github.io/"><meta property="og:description" content="Explore coloring games for kids with Pip and story-driven puzzles for adults with Lumi."><meta property="og:image" content="https://andreiiy.github.io/assets/studio.png">
 <link rel="stylesheet" href="beacon.css"><link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/touch.png"><style>
 :root{--navy:#182441;--sun:#ffca5b;--mint:#62e2bc;--paper:#fff9ee}
@@ -303,9 +303,9 @@ nav .lang:hover{background:#155273}
 }
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body id="top">
+</style><link rel="stylesheet" href="language.css"><noscript><style>.locale{display:none!important}</style></noscript></head><body id="top">
 <header><a class="logo" href="#top"><img src="assets/touch.png" alt=""><div>Pip <i>&amp;</i> Lumi<small>Games</small></div></a>
-<nav><a href="#coloring">Coloring</a><a href="#lumi-games">Lumi games</a><a href="#print">Printables</a><a href="#support">Support</a><a class="lang" href="ru/index.html" lang="ru" aria-label="На русском">RU</a></nav></header>
+<nav><a href="#coloring">Coloring</a><a href="#lumi-games">Lumi games</a><a href="#print">Printables</a><a href="#support">Support</a><label class="locale" title="Language"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span aria-hidden="true">EN</span><select aria-label="Language"><option value="index.html" lang="en" dir="auto" selected>English</option><option value="ru/index.html" lang="ru" dir="auto">Русский</option><option value="uk/index.html" lang="uk" dir="auto">Українська</option><option value="es/index.html" lang="es" dir="auto">Español</option><option value="pt/index.html" lang="pt-BR" dir="auto">Português (Brasil)</option><option value="he/index.html" lang="he" dir="auto">עברית</option><option value="hi/index.html" lang="hi" dir="auto">हिन्दी</option><option value="id/index.html" lang="id" dir="auto">Bahasa Indonesia</option></select></label></nav></header><noscript><div class="no-script-langs"><a lang="en" href="index.html">English</a><a lang="ru" href="ru/index.html">Русский</a><a lang="uk" href="uk/index.html">Українська</a><a lang="es" href="es/index.html">Español</a><a lang="pt-BR" href="pt/index.html">Português (Brasil)</a><a lang="he" href="he/index.html">עברית</a><a lang="hi" href="hi/index.html">हिन्दी</a><a lang="id" href="id/index.html">Bahasa Indonesia</a></div></noscript>
 <main>
 <section class="world">
 <div class="scene" aria-hidden="true"><div class="day"></div><div class="field"></div>
@@ -533,4 +533,13 @@ for(const article of document.querySelectorAll('.game')){
 
 </script>
 <script>if(location.protocol.startsWith('http'))for(const a of document.links)if(a.origin===location.origin && a.pathname.endsWith('/index.html'))a.pathname=a.pathname.slice(0,-10)</script>
-</body></html>
+<script>
+const languageMenu=document.querySelector('.locale select');
+languageMenu.addEventListener('change',()=>{
+ const url=new URL(languageMenu.value,location.href);
+ if(location.protocol.startsWith('http'))url.pathname=url.pathname.replace(/index[.]html$/,'');
+ url.hash=location.hash;
+ location.assign(url.href);
+});
+window.addEventListener('pageshow',()=>languageMenu.value=languageMenu.querySelector('[selected]').value);
+</script></body></html>

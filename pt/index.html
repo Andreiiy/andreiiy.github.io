@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogos de colorir e quebra-cabeças para Android · Pip &amp; Lumi Games</title><meta name="description" content="Jogos de colorir com Pip para crianças e aventuras de Lumi com quebra-cabeças para adultos.">
+<link rel="canonical" href="https://andreiiy.github.io/pt/"><link rel="alternate" hreflang="en" href="https://andreiiy.github.io/"><link rel="alternate" hreflang="ru" href="https://andreiiy.github.io/ru/"><link rel="alternate" hreflang="uk" href="https://andreiiy.github.io/uk/"><link rel="alternate" hreflang="es" href="https://andreiiy.github.io/es/"><link rel="alternate" hreflang="pt-BR" href="https://andreiiy.github.io/pt/"><link rel="alternate" hreflang="he" href="https://andreiiy.github.io/he/"><link rel="alternate" hreflang="hi" href="https://andreiiy.github.io/hi/"><link rel="alternate" hreflang="id" href="https://andreiiy.github.io/id/"><link rel="alternate" hreflang="x-default" href="https://andreiiy.github.io/">
+<meta property="og:title" content="Jogos de colorir e quebra-cabeças para Android"><meta property="og:type" content="website"><meta property="og:url" content="https://andreiiy.github.io/pt/"><meta property="og:description" content="Jogos de colorir com Pip para crianças e aventuras de Lumi com quebra-cabeças para adultos."><meta property="og:image" content="https://andreiiy.github.io/assets/studio.png">
+<link rel="stylesheet" href="../beacon.css"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/touch.png"><style>
+:root{--navy:#182441;--sun:#ffca5b;--mint:#62e2bc;--paper:#fff9ee}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:var(--paper);font:17px/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+header,.space,footer{width:min(91%,1210px);margin:auto}
+nav,header,.logo,.buttons,footer,.eyebrow{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:19px 0}
+.logo{gap:10px;font-size:27px;font-weight:850;letter-spacing:-1.4px;line-height:1}
+.logo img{border-radius:15px;width:52px;height:52px}
+.logo small{display:block;font-size:10px;letter-spacing:6.1px;text-transform:uppercase;margin:6px 0 0 3px}
+.logo i{color:#13715f;font-family:Georgia,serif}
+nav{gap:36px;font-weight:650;font-size:16px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.world{background:#14223e;position:relative;isolation:isolate;overflow:hidden;color:var(--paper);min-height:clamp(460px,39vw,640px);display:grid;place-items:center;text-align:center}
+.scene{position:absolute;inset:0;margin:auto;z-index:-1;background:url(../assets/fairytale.webp) center/100% 100% no-repeat}
+.day,.night,.lit,.field{position:absolute;inset:0}
+.day{background:radial-gradient(ellipse at 10% 50%,#09284c42,transparent 35%);transition:opacity .65s}
+.color .day{opacity:0}
+.outline{position:absolute;inset:0;transition:clip-path .85s ease-in-out;clip-path:inset(0);pointer-events:none}
+.outline::before{content:"";position:absolute;inset:0;background:url(../assets/outline.webp) center/100% 100%;clip-path:url(#paper-edge);opacity:.94}
+.color .outline{clip-path:inset(0 100% 0 0)}
+.field{background:radial-gradient(ellipse 33% 92% at 50% 50%,#081b3cdb 2%,#081b3c9e 46%,transparent 87%)}
+.night{background:linear-gradient(90deg,transparent 60%,#0719414a 75%,#081a44aa);transition:opacity .6s}
+.light .night{opacity:0}
+.lit{background:radial-gradient(ellipse 13% 17% at 76.6% 25%,#ffcf6b50,transparent),radial-gradient(ellipse 16% 20% at 96% 44%,#fda53744,transparent);opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+.light .lit{opacity:1}
+.copy{text-shadow:0 2px 12px #06153790}
+.hero{position:absolute;width:25%;max-height:76%;object-fit:contain;top:50%;transform:translateY(-40%);filter:drop-shadow(0 24px 20px #10183d52)}
+.pip{left:3.2%}.lumi{right:1.5%;transform:translateY(-31%) scaleX(-1)}
+.copy{padding:50px 0 60px;max-width:50%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.05em;line-height:1.08}
+h1{font-size:clamp(44px,5.05vw,86px);font-weight:830}
+h1 span{font:italic 1.12em/1.06 Georgia,serif;letter-spacing:-.052em;color:var(--sun);display:block}
+.eyebrow{justify-content:center;gap:12px;color:var(--mint);font-size:12px;text-transform:uppercase;font-weight:740;letter-spacing:2.5px;margin-bottom:22px}
+.eyebrow:before,.eyebrow:after{content:'✦';color:var(--sun);font-size:19px}
+.copy p{font-size:clamp(17px,1.45vw,22px);line-height:1.45;margin:23px auto 29px;max-width:25em;color:#e0e9f4;text-wrap:balance}
+.buttons{justify-content:center;gap:14px}
+button{cursor:pointer;background:var(--mint);color:#10243c;border-radius:40px;padding:16px 25px;font:inherit;font-weight:720;line-height:1.3;border:0;transition:transform .2s}
+button:last-child{background:var(--sun)}
+button:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid #f5745c;outline-offset:4px}
+.spark{position:absolute;font-size:24px;color:var(--sun);text-shadow:0 0 12px #ffd977}
+.light .spark{filter:drop-shadow(0 0 13px gold)}
+.space{padding:38px 0}
+@media(min-width:1720px){.world{min-height:37vw}.hero{max-width:460px}.lumi{right:7%}.pip{left:6%}}
+@media(min-width:761px) and (max-width:970px){.world{min-height:410px}.hero{width:27%}.pip{left:1%}.lumi{right:0}.copy p{max-width:89%}}
+
+h2{font-size:clamp(32px,3.1vw,46px);font-weight:790;margin:0 0 25px}
+.letter{margin:52px 0 8px;display:flex;align-items:center;justify-content:space-around;gap:4%;background:#ffecb8;border-radius:32px;padding:3% 5%;overflow:hidden}
+.letter>div{max-width:540px}.letter h2{margin-bottom:16px}.letter a{display:inline-block;margin-top:20px;font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+.letter img{width:21%;padding:15px;background:white;aspect-ratio:1;object-fit:contain;transform:rotate(9deg);box-shadow:0 8px 24px #7f531634}.letter img:first-child{transform:rotate(-9deg)}
+footer{border-top:1px solid #ded9ce;padding:28px 0 46px;font-size:15px;gap:15px;flex-wrap:wrap}
+@media(max-width:960px){
+.copy{max-width:53%}.copy p{font-size:16px}button{font-size:15px;padding:14px 16px}nav{gap:20px}
+}
+@media(max-width:760px){
+header{padding:13px 0}.logo{font-size:22px;gap:6px}.logo img{width:42px;height:42px}.logo small{font-size:8px;letter-spacing:5px}
+nav{font-size:14px;gap:16px}nav a:nth-child(4),nav a:nth-child(3){display:none}
+
+.world{min-height:0;display:block}.scene{height:58vw;max-height:340px;top:auto;bottom:97px;mask-image:linear-gradient(transparent,#000 27%,#000 85%,transparent)}
+.copy{max-width:100%;padding:25px 0 48px}.eyebrow{margin-bottom:11px;font-size:10px}
+h1{font-size:clamp(35px,9.9vw,53px)}.copy p{margin:14px auto 0;width:91%}
+.buttons{margin-top:calc(min(58vw,340px) + 20px);gap:9px}.hero{width:43%;max-height:96%}.pip{left:5%}.lumi{right:5%}
+.outline::before{clip-path:url(#phone-paper)}
+.field{background:linear-gradient(#14223e55,transparent 34%)}
+.pip{transform:translateY(-42%)}.lumi{transform:translateY(-34%) scaleX(-1)}
+.hero{max-height:82%}.space{padding:20px 0}
+.letter{margin-top:24px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.letter>div{grid-column:span 2;grid-row:1}.letter img{width:90%;margin:auto}
+footer{justify-content:flex-start}footer span{width:100%}h2{font-size:30px}
+}
+@media(max-width:390px){button{font-size:14px;padding:14px 10px}}
+#games{scroll-margin-top:22px}
+#games .collection>h2{display:flex;align-items:center;justify-content:center;gap:.41em;margin:9px 0 31px;letter-spacing:-.045em;font-size:clamp(32px,3.55vw,52px)}
+#games .collection>h2 svg{width:.92em;height:.92em;overflow:visible}
+#games .collection>h2 svg:last-child{transform:scaleX(-1)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,27px)}
+.game{--tint:#dcf9e9;--base:#f1fff5;--accent:#086653;--edge:#b6e4cc;--shadow:#58796220;
+ display:flex;flex-direction:column;border-radius:32px;overflow:hidden;isolation:isolate;
+ background:linear-gradient(154deg,var(--base) 43%,var(--tint));box-shadow:0 10px 20px var(--shadow),inset 0 0 0 1px var(--edge)}
+.appliance-game{--tint:#ffe2bd;--base:#fff5e4;--accent:#ac401a;--edge:#f8d7ab;--shadow:#a56e4122}
+.lumi-game{--tint:#dddfff;--base:#f4f3ff;--accent:#4a44ae;--edge:#ccccf3;--shadow:#65629523}
+.gallery{position:relative;isolation:isolate;flex:none}
+#games button,dialog button{display:grid;place-items:center;padding:0;background:none;color:inherit;line-height:1;transform:none}
+.poster{width:100%;aspect-ratio:1.16;position:relative;background-color:var(--tint);touch-action:pan-y pinch-zoom;cursor:zoom-in}
+#games .poster:focus-visible{outline-offset:-6px}
+.panel{position:absolute;inset:0;overflow:hidden;display:block;pointer-events:none;isolation:isolate}
+.panel[hidden]{display:none}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.panel .front,.panel .prop{object-fit:contain;filter:drop-shadow(0 7px 7px #30225722)}
+.panel.kitten img{object-position:center 29%}
+.kitchen .prop{width:51%;height:85%;top:6%;left:0}
+.kitchen .front{width:66%;height:83%;left:30%;top:7%}
+.bath .front{height:86%;top:4%}
+.robot .front{height:76%;top:16%}
+.room-photo{object-position:center 78%}
+.harbour img:first-child{object-position:center 49%}
+.harbour .front{width:89%;height:84%;top:9%;left:5%}
+.terrace img:first-child{object-position:center 71%}
+.terrace .front{width:100%;height:67%;top:21%;filter:drop-shadow(0 0 15px #ffca5bba)}
+.harbour::before,.harbour::after,.terrace::before,.terrace::after{content:"✦";position:absolute;color:#ffef90;text-shadow:0 0 3px #ff9028,0 0 12px gold;z-index:1;font-size:clamp(18px,2.1vw,32px);left:13%;top:24%}
+.harbour::after,.terrace::after{left:81%;top:17%;font-size:21px}
+.expand{position:absolute;z-index:2;top:15px;right:15px;display:grid;place-items:center;border-radius:50%;width:35px;height:35px;color:white;box-shadow:0 2px 8px #0001;background:#12193190;backdrop-filter:blur(6px)}
+.expand svg{width:18px}
+.thumbs{display:flex;justify-content:center;gap:10px;position:relative;z-index:2;margin-top:-32px;pointer-events:none}
+#games .thumb{pointer-events:auto;position:relative;width:66px;aspect-ratio:1.18;overflow:hidden;border-radius:15px;border:3px solid white;background:white;box-shadow:0 3px 9px #18244128;transition:box-shadow .2s,translate .2s}
+#games .thumb[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent),0 4px 11px #18244142;translate:0 -3px}
+.thumb .panel::before,.thumb .panel::after{display:none}
+.thumb .panel .front,.thumb .panel .prop{filter:none}
+#games .thumb:focus-visible{outline:3px solid var(--navy);outline-offset:5px}
+.info{container-type:inline-size;padding:22px 7% 28px;display:flex;flex:1;flex-direction:column}
+.info h3{font-size:clamp(29px,2.65vw,37px);line-height:1.05;font-weight:800;letter-spacing:-.045em}
+.info h3 em{display:block;color:var(--accent);font:italic 1.03em/1.1 Georgia,serif;letter-spacing:-.042em}
+.lumi-game .info h3 em{font-size:min(1.03em,9.4cqw);line-height:1.2}
+.info p{font-size:clamp(16px,1.35vw,18px);line-height:1.46;color:#343d55;margin:14px 0 24px;text-wrap:pretty}
+.actions{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:auto}
+.actions a{display:inline-flex;justify-content:center;align-items:center;font-size:16px;font-weight:715;letter-spacing:-.02em;min-height:48px}
+.actions .store{background:var(--accent);color:white;padding:12px 22px;border-radius:28px;gap:12px;transition:translate .2s,filter .2s}
+.store svg{width:17px}
+.about{gap:7px;color:var(--accent)}
+.about svg{width:19px;transition:translate .2s}
+@media(hover:hover){
+ .poster:hover .expand{background:var(--navy)}
+ #games .thumb:hover{translate:0 -4px}
+ .store:hover{translate:0 -2px;filter:brightness(1.12)}
+ .about:hover svg{translate:3px 0}
+ .about:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.viewer{border:none;background:#101931;color:white;padding:0;border-radius:24px;width:min(92vw,72vh,760px);max-height:96dvh;overflow:auto}
+.viewer::backdrop{background:#091329ce;backdrop-filter:blur(8px)}
+.viewer .full{position:relative;aspect-ratio:1;touch-action:pan-y pinch-zoom}
+.viewer .close{z-index:3;position:absolute;top:12px;right:12px;background:#101931d9;width:44px;height:44px;border-radius:50%}
+.viewer .controls{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:8px}
+.viewer .controls button{background:#ffffff24;border-radius:50%;width:45px;height:45px;flex:none}
+.viewer button:hover{background:#086653}
+.viewer svg{width:24px}
+.viewer p{text-align:center;font-size:16px;font-weight:650;line-height:1.35;text-wrap:balance}
+.viewer small{display:block;font-size:13px;color:#b8c9e4;margin-top:4px}
+body:has(.viewer[open]){overflow:hidden}
+@media(min-width:1001px) and (max-width:1140px){
+ .actions a{font-size:15px}.actions .store{padding:11px 16px;gap:9px}
+ .info{padding:20px 6% 24px}.about{gap:4px}
+}
+@media(min-width:671px) and (max-width:1000px){
+ .games{grid-template-columns:1fr;gap:24px}
+ .game{display:grid;grid-template-columns:45% 55%;align-items:stretch}
+ .info{padding:30px 7%}
+ .info h3{font-size:clamp(29px,3.7vw,37px)}
+ .poster{height:100%;min-height:310px;aspect-ratio:auto}
+ .thumbs{position:absolute;bottom:16px;left:0;width:100%;margin:0;gap:10px}
+ #games .thumb{width:56px;border-radius:13px}
+ .actions .store{padding:11px 16px}
+ .kitchen .front,.kitchen .prop{height:70%}
+ .harbour .front{top:0}
+}
+@media(max-width:670px){
+ .games{grid-template-columns:1fr;gap:29px;margin:auto;max-width:490px}
+ #games .collection>h2{font-size:clamp(26px,7.4vw,38px);gap:.3em;margin:14px 0 23px}
+ #games .collection>h2 svg{width:.8em}
+ .game{border-radius:27px}
+ .info{padding:20px 7% 25px}
+ .info h3{font-size:clamp(30px,8vw,36px)}
+ .info p{font-size:17px;margin:13px 0 21px}
+ .actions .store{padding:12px 18px}
+ .poster{aspect-ratio:1.22}
+}
+@media(max-width:365px){
+ .actions a{font-size:15px}.actions .store{padding:10px 13px;gap:7px}.about{gap:3px}
+ .info{padding-inline:6%}
+ #games .thumb{width:57px}
+ .viewer p{font-size:14px}
+}
+
+nav .lang{font-size:14px;display:inline-grid;place-items:center;min-width:45px;height:42px;border:1px solid #c9c5bb;border-radius:24px}
+nav .lang:hover{background:#ffecb8;text-decoration:none}
+#support{display:block;padding:36px 0 30px}
+#support .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px 8%}
+#support a{text-decoration:underline;text-underline-offset:4px;color:#096455}
+#support h2{font-size:24px;margin:0 0 14px}
+#support b{display:block}
+#support p,.policy{margin-bottom:12px}
+#support small{grid-column:1/-1;color:#445068}
+#parents,#print,#support{scroll-margin-top:18px}
+@media(max-width:1050px){nav{gap:17px}}
+@media(max-width:900px){nav a:nth-child(3){display:none}}
+@media(max-width:760px){
+ #support .wrap{grid-template-columns:1fr}
+ nav{gap:10px}nav .lang{height:38px;min-width:40px}
+}
+@media(max-width:370px){.logo{font-size:19px}.logo img{width:37px;height:37px}nav{gap:6px}}
+
+
+/* Keep the woods behind the whole catalog as well as behind the navigation. */
+body{background:#071b40;color:#fff6df}
+header{position:relative;isolation:isolate;background:linear-gradient(90deg,#061832de,#08265488,#061832eb),url(../assets/forest.webp) center 10%/cover;border-bottom:1px solid #81d7ed35;box-shadow:0 0 0 100vmax #061935;clip-path:inset(0 -100vmax)}
+.logo i{color:#6ee9c0}
+.logo img{box-shadow:0 0 0 1px #c1beff66,0 3px 18px #070b30}
+
+nav .lang{border-color:#b4e9ff88;background:#163459}
+nav .lang:hover{background:#155273}
+.world{background:#0b2046;mask-image:linear-gradient(#000 93%,transparent 100%)}
+.forest{position:relative;isolation:isolate;margin-top:-42px;padding-top:42px}
+.forest:before,.forest:after{content:"";position:absolute;z-index:-1;left:0;width:100%;height:56%;pointer-events:none;background:url(../assets/forest.webp) center/100% 100% no-repeat}
+.forest:before{top:0;mask-image:linear-gradient(transparent,#000 5%,#000 83%,transparent)}
+.forest:after{bottom:0;mask-image:linear-gradient(transparent,#000 20%)}
+.space{width:min(86%,1200px);padding-top:29px}
+#games .collection>h2{color:#fff6de;text-shadow:0 3px 12px #030d26}
+.game{--base:#104e55;--tint:#0a3549;--accent:#76f4c9;--edge:#5be9cd63;--shadow:#020c2666}
+.appliance-game{--base:#6a3243;--tint:#432442;--accent:#ffca75;--edge:#ffbb8061}
+.lumi-game{--base:#383372;--tint:#1b2150;--accent:#c8baff;--edge:#ad9fff80}
+.info h3{color:#fffbf2}
+.info p{color:#f4f5fe}
+.actions .store{color:#0b1e39}
+#games .thumb{border-color:#fffbf0}
+
+.letter{color:#fff3cf;background:radial-gradient(ellipse at 95% 20%,#67499c,transparent 66%),linear-gradient(115deg,#164d6b,#20204f);border:1px solid #9cdfef44}
+.letter p{color:#edf5ff}
+.letter a,#parents a,#support a{color:#ffda85}
+#parents{background:#041b3ccf;border:1px solid #c5f2ff42;border-radius:26px;margin:36px 0 0;padding:32px 4%;backdrop-filter:blur(7px)}
+#parents h2{font-size:32px;margin-bottom:14px}
+#parents p{max-width:850px;color:#e2efff}
+#support{border-color:#92dcff44;background:#04142ee3;width:100%;padding-inline:max(7%,calc((100% - 1200px)/2));color:#ecf6ff}
+#support h2{color:#fff1c6}
+#support small{color:#c3d1e6}
+@media(max-width:1190px){.space{width:91%}}
+@media(max-width:760px){
+ .world{background:linear-gradient(#092044a8,#0d1f46dd 42%,#112244ea),url(../assets/forest.webp) top/100% 68% no-repeat,#102243}
+ .forest{background:transparent}
+ .forest:before,.forest:after{height:100%;width:55%;background-size:auto 100svh;background-repeat:repeat-y;top:0}
+ .forest:before{background-position:left top;mask-image:linear-gradient(90deg,#000,transparent)}
+ .forest:after{left:auto;right:0;background-position:right top;mask-image:linear-gradient(-90deg,#000,transparent)}
+ .forest:before,.forest:after{background-attachment:scroll}
+ .space{width:89%;padding-top:16px}
+ #parents{padding:24px 7%;margin-top:26px}
+ #support{padding:32px 6%}
+ .scene{mask-image:linear-gradient(transparent,#000 18%,#000 86%,transparent)}
+ .letter{padding-inline:7%}
+}
+@media(max-width:365px){.space{width:92%}}
+@media(min-width:761px) and (max-width:1000px){.forest:before,.forest:after{background-size:100% 100%}}
+@media(max-width:760px){
+ .forest{mask-image:linear-gradient(transparent,#000 54px)}
+ .forest:before,.forest:after{background-image:linear-gradient(#071b40,transparent 6%,transparent 94%,#071b40),url(../assets/forest.webp)}
+}
+
+.collection,.lumi-game{scroll-margin-top:24px}
+.collection .subtitle{text-align:center;color:#d8ebff;margin:-15px 0 28px;font-size:18px}
+.subtitle a{color:#ffdb88;text-decoration:underline;text-underline-offset:4px}
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-top:26px}
+.resources :is(#parents,.letter){margin:0;padding:6%;border-radius:26px}
+.resources .letter img{width:24%;padding:6px}
+.resources .letter img:first-child{display:none}
+@media(max-width:760px){.resources .letter{display:flex}.resources .letter img{display:none}}
+.resources :is(#parents,.letter) h2{font-size:27px}
+#lumi-games{padding-top:54px}
+#lumi-games .lumi-game{display:grid;grid-template-columns:48% 52%;margin-bottom:32px}
+#lumi-games .river{--base:#0d455f;--tint:#112450;--accent:#ffda80;--edge:#7cbcdf73}
+.lumi-game .info{align-self:center;padding:32px 8%}
+.lumi-game h3{margin-top:10px}
+.lumi-game .poster{height:100%;min-height:340px;aspect-ratio:auto}
+.lumi-game .thumbs{position:absolute;bottom:14px;left:0;width:100%}
+.lumi-game .harbour .front{top:3%;height:80%}
+.lumi-game .puzzles{grid-column:1/-1;border-top:1px solid var(--edge);padding:28px 3.2%;background:#08163755}
+.river .gallery{background:linear-gradient(#061e3b,#0b2d4b);display:grid;align-content:center}
+.river .poster{height:auto;min-height:0;aspect-ratio:2.048}
+.river .thumbs{position:relative;margin:15px auto 16px;bottom:auto}
+.river-cover img{object-fit:contain}
+.thumb .river-cover img{object-fit:cover}
+.river .poster .board img{height:96%;top:2%}
+@media(min-width:671px){.river .poster:has(.board:not([hidden])){aspect-ratio:auto;height:clamp(265px,23vw,328px)}}
+
+.full .river-cover,.panel.board{background:radial-gradient(#365e8e,#081638)}
+.full .river-cover img,.board img{object-fit:contain}
+
+.thumb .board img{object-fit:cover;object-position:50% 42%}
+@media(min-width:1001px){.games .poster{aspect-ratio:1.48}}
+@media(max-width:920px){.resources{grid-template-columns:1fr}.resources :is(#parents,.letter){padding:26px 6%}}
+@media(max-width:760px){
+ header{flex-wrap:wrap;padding-bottom:5px}
+ header nav{width:100%;justify-content:center;gap:32px;margin-top:4px}
+ header nav a{padding:9px 0;font-size:16px}
+ header nav .lang{position:absolute;right:0;top:15px;padding:0}
+ .collection .subtitle{font-size:16px;margin-top:-9px}
+ #lumi-games{padding-top:32px}
+}
+@media(max-width:670px){
+ #lumi-games .lumi-game{display:flex;max-width:490px;margin-inline:auto}
+ .lumi-game .gallery{width:100%}
+ .lumi-game .poster{height:auto;aspect-ratio:1.3;min-height:0}
+ .lumi-game.river .poster{aspect-ratio:2.048}
+ .lumi-game .thumbs{position:relative;bottom:0}.lumi-game.river .thumbs{margin:12px 0}
+ .lumi-game .info{align-self:stretch;padding:24px 6%}
+ .lumi-game .puzzles{padding:24px 6%}
+ .resources{max-width:490px;margin-inline:auto;gap:20px}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="../language.css"><noscript><style>.locale{display:none!important}</style></noscript></head><body id="top">
+<header><a class="logo" href="#top"><img src="../assets/touch.png" alt=""><div>Pip <i>&amp;</i> Lumi<small>Games</small></div></a>
+<nav><a href="#coloring">Colorir</a><a href="#lumi-games">Jogos do Lumi</a><a href="#print">Para imprimir</a><a href="#support">Suporte</a><label class="locale" title="Idioma"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span aria-hidden="true">PT</span><select aria-label="Idioma"><option value="../index.html" lang="en" dir="auto">English</option><option value="../ru/index.html" lang="ru" dir="auto">Русский</option><option value="../uk/index.html" lang="uk" dir="auto">Українська</option><option value="../es/index.html" lang="es" dir="auto">Español</option><option value="../pt/index.html" lang="pt-BR" dir="auto" selected>Português (Brasil)</option><option value="../he/index.html" lang="he" dir="auto">עברית</option><option value="../hi/index.html" lang="hi" dir="auto">हिन्दी</option><option value="../id/index.html" lang="id" dir="auto">Bahasa Indonesia</option></select></label></nav></header><noscript><div class="no-script-langs"><a lang="en" href="../index.html">English</a><a lang="ru" href="../ru/index.html">Русский</a><a lang="uk" href="../uk/index.html">Українська</a><a lang="es" href="../es/index.html">Español</a><a lang="pt-BR" href="../pt/index.html">Português (Brasil)</a><a lang="he" href="../he/index.html">עברית</a><a lang="hi" href="../hi/index.html">हिन्दी</a><a lang="id" href="../id/index.html">Bahasa Indonesia</a></div></noscript>
+<main>
+<section class="world">
+<div class="scene" aria-hidden="true"><div class="day"></div><div class="field"></div>
+<svg width="0" height="0" style="position:absolute"><defs><clipPath id="paper-edge" clipPathUnits="objectBoundingBox"><path d="M0 0H.135C.202 .17 .114 .30 .148 .54S.194 .81 .145 1H0Z"/></clipPath><clipPath id="phone-paper" clipPathUnits="objectBoundingBox"><path d="M0 0H.24C.34 .16 .19 .38 .25 .55S.34 .82 .22 1H0Z"/></clipPath></defs></svg>
+<div class="outline"></div><div class="night"></div><div class="lit"></div>
+<i class="spark" style="left:28%;top:12%">✦</i><i class="spark" style="left:29%;top:66%;font-size:16px">✦</i><i class="spark" style="right:30%;top:15%">✦</i><i class="spark" style="right:28%;top:74%;font-size:15px">✦</i>
+<img class="hero pip" src="../assets/pip.webp" alt=""><img class="hero lumi" src="../assets/lumi.webp" alt=""></div>
+<div class="copy"><div class="eyebrow">Estúdio independente</div>
+<h1>Pinte o dia.<span>Ilumine a noite.</span></h1>
+<p id="story" aria-live="polite">Pip tem um pincel e Lumi, uma lanterna. Qual você quer experimentar primeiro?</p>
+<div class="buttons"><button aria-pressed="false" data-state="color">Dar cor</button><button aria-pressed="false" data-state="light">Acender luzes</button></div></div>
+</section>
+<div class="forest"><div class="space">
+<div id="games">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="rays" viewBox="0 0 50 48" fill="none" stroke-linecap="round" stroke-width="6"><path stroke="#ed8654" d="m18 6 15 11"/><path stroke="#ffc148" d="m4 26 24 1"/><path stroke="#16a185" d="m18 44 15-8"/></symbol>
+<symbol id="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H21m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></symbol>
+</svg>
+<section class="collection" id="coloring">
+<h2 id="gtitle"><svg aria-hidden="true"><use href="#rays"/></svg>Colorir<svg aria-hidden="true"><use href="#rays"/></svg></h2>
+<p class="subtitle">Pinte com Pip · <a href="#parents">Para os pais</a></p>
+<div class="games">
+<article class="game animal-game" aria-labelledby="animals-title">
+<div class="gallery">
+<button type="button" class="poster" aria-label="Ampliar o desenho de animais">
+<span class="panel kitten" data-title="Gatinho por números"><img loading="lazy" src="../assets/kitten.webp" alt="Pip pinta um gatinho laranja por números"></span>
+<span class="panel" hidden data-title="Pincel mágico"><img loading="lazy" src="../assets/magic.webp" alt="Um pincel mágico colore o contorno de um dinossauro"></span>
+<span class="panel" hidden data-title="Cores neon"><img loading="lazy" src="../assets/neon.webp" alt="Pip desenha um leãozinho brilhante"></span>
+</button></div>
+<div class="info">
+<h3 id="animals-title">Little Coloring <em>Animais</em></h3>
+<p>Listras laranja ou neon? Pinte um gatinho por números, desenhe à mão livre ou use o pincel mágico.</p>
+<div class="actions"><a class="store" aria-label="Google Play · Little Coloring: Animais" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_animals&amp;utm_source=studio_site&amp;utm_campaign=catalog_pt">Google Play</a>
+<a class="about" aria-label="Ver jogo · Little Coloring: Animais" href="animals/index.html">Ver jogo</a></div>
+</div>
+<section class="color-screens animals-screens">
+    <h4>Dentro do jogo</h4><div class="frames"><figure><a class="shot" href="../assets/numbers.webp" aria-label="Ampliar · Gatinho laranja com coração rosa e números nas orelhas"><img loading="lazy" src="../assets/numbers.webp" alt="Gatinho laranja com coração rosa e números nas orelhas"></a><figcaption>Por números</figcaption></figure><figure><a class="shot" href="../assets/reveal.webp" aria-label="Ampliar · Coruja com penas parcialmente coloridas"><img loading="lazy" src="../assets/reveal.webp" alt="Coruja com penas parcialmente coloridas"></a><figcaption>Pincel mágico</figcaption></figure><figure><a class="shot" href="../assets/glow.webp" aria-label="Ampliar · Leão com juba brilhante sobre fundo escuro"><img loading="lazy" src="../assets/glow.webp" alt="Leão com juba brilhante sobre fundo escuro"></a><figcaption>Neon</figcaption></figure></div></section>
+</article>
+<article class="game appliance-game" aria-labelledby="appliances-title">
+<div class="gallery">
+<button type="button" class="poster" aria-label="Ampliar o desenho de eletrodomésticos">
+<span class="panel kitchen" data-title="Geladeira na cozinha"><img loading="lazy" src="../assets/kitchen.webp" alt="Cozinha"><img loading="lazy" src="../assets/fridge.webp" class="prop" alt="Geladeira"><img loading="lazy" src="../assets/red.webp" class="front" alt="Dragãozinho vermelho com pincel de arco-íris"></span>
+<span class="panel bath" hidden data-title="Máquina de lavar"><img loading="lazy" src="../assets/bath.webp" alt=""><img loading="lazy" src="../assets/washer.webp" class="front" alt="Máquina de lavar azul com toalhas coloridas"></span>
+<span class="panel robot" hidden data-title="Robô aspirador"><img loading="lazy" class="room-photo" src="../assets/room.webp" alt=""><img class="front" src="../assets/robot.webp" alt="Robô aspirador sorridente em uma sala ensolarada"></span>
+</button></div>
+<div class="info">
+<h3 id="appliances-title">Little Coloring <em>Casa</em></h3>
+<p>Pinte a geladeira e veja como ela fica na cozinha. Depois, <a href="#rescue-pip">resgate Pip no minijogo</a>.</p>
+<div class="actions"><a class="store" aria-label="Google Play · Little Coloring: Casa" href="https://play.google.com/store/apps/details?id=com.at.kidscoloring.kids_coloring_home_appliances&amp;utm_source=studio_site&amp;utm_campaign=catalog_pt">Google Play</a>
+<a class="about" aria-label="Ver jogo · Little Coloring: Casa" href="appliances/index.html">Ver jogo</a></div>
+</div>
+<section class="color-screens appliances-screens">
+    <h4>Dentro do jogo</h4><div class="frames"><figure><a class="shot" href="../assets/palette.webp" aria-label="Ampliar · Geladeira azul sorridente e paleta de cores"><img loading="lazy" src="../assets/palette.webp" alt="Geladeira azul sorridente e paleta de cores"></a><figcaption>Paleta</figcaption></figure><figure><a class="shot" href="../assets/finished.webp" aria-label="Ampliar · A geladeira pintada na cozinha iluminada"><img loading="lazy" src="../assets/finished.webp" alt="A geladeira pintada na cozinha iluminada"></a><figcaption>Cozinha</figcaption></figure><figure><a class="shot" href="../assets/kettle.webp" aria-label="Ampliar · Chaleira roxa neon com coração rosa"><img loading="lazy" src="../assets/kettle.webp" alt="Chaleira roxa neon com coração rosa"></a><figcaption>Neon</figcaption></figure></div></section>
+</article>
+</div>
+<section class="pip-rescue" id="rescue-pip">
+    <a class="shot" href="../assets/rescue.webp" aria-label="Ampliar · O pincel mágico devolve a cor à torradeira"><img loading="lazy" src="../assets/rescue.webp" alt="O pincel mágico devolve a cor à torradeira"></a>
+    <div><span>Minijogo de Little Coloring: Casa</span><h3>Resgate Pip</h3><p>Pip sumiu e a casa perdeu as cores. Pule na bancada da cozinha e use o pincel mágico na torradeira. Siga as pistas por seis cômodos até encontrar o dragãozinho.</p></div></section>
+<div class="resources">
+<section class="letter" id="print"><img src="../assets/cat.svg" alt="Gatinho com coração"><div><h2>Vamos pintar no papel?</h2><p>Imprimam um desenho e peguem os lápis. Uma pessoa escolhe a cor e a outra pinta. Agora troquem de lugar!</p><a href="print/index.html">Escolher um desenho →</a></div><img src="../assets/fish.svg" alt="Três peixes"></section>
+<section id="parents"><h2>Informações para os pais</h2><p>Os dois jogos de colorir funcionam sem câmera. Com permissão, ela pode ser usada para incluir um retrato em uma história. A foto é processada no aparelho. Ambos os jogos têm anúncios.</p></section>
+</div></section>
+<section class="collection" id="lumi-games">
+<h2 id="ltitle"><svg aria-hidden="true"><use href="#rays"/></svg>Jogos do Lumi<svg aria-hidden="true"><use href="#rays"/></svg></h2>
+<p class="subtitle">Aventuras com quebra-cabeças para adultos</p>
+<article class="game lumi-game" aria-labelledby="lumi-title">
+<div class="gallery">
+<button type="button" class="poster" aria-label="Ampliar a ilustração de Lumi">
+<span class="panel harbour" data-title="Lumi no cais"><img loading="lazy" src="../assets/harbour.webp" alt="Luzes da vila à noite"><img loading="lazy" src="../assets/boat.webp" class="front" alt="Lumi com uma lanterna em um veleiro"></span>
+<span class="panel" hidden data-title="Luz da lanterna"><img loading="lazy" src="../assets/lantern.webp" alt="Lumi com uma lanterna dourada e cristais brilhantes"></span>
+<span class="panel terrace" hidden data-title="Amigos de Lumi"><img loading="lazy" src="../assets/terrace.webp" alt="A orla à noite"><img loading="lazy" src="../assets/friends.webp" class="front" alt="Três pequenos guardiões com luzes"></span>
+</button></div>
+<div class="info"><span class="chapter">Capítulo 01</span>
+<h3 id="lumi-title">Lumi <em>e a Luz Guia</em></h3>
+<p>A Treva apagou os lampiões de sete ilhas. Os moradores não conseguem voltar para casa. Lumi pega sua lanterna e parte de barco para resgatar os vaga-lumes e reacender o Grande Farol.</p><div class="actions">
+<a class="store" aria-label="Google Play · Lumi e a Luz Guia" href="https://play.google.com/store/apps/details?id=com.at.little_lights&amp;utm_source=studio_site&amp;utm_campaign=catalog_pt">Google Play</a>
+<a class="about" aria-label="Ver jogo · Lumi e a Luz Guia" href="lumi/index.html">Ver jogo</a></div></div>
+<ol class="puzzles"><li><a href="../assets/dock.jpg" class="shot" aria-label="Ampliar · Resgate no cais"><img loading="lazy" src="../assets/dock.jpg" alt="Resgate no cais"></a>
+        <div><span aria-hidden="true">01</span><h4>Resgate no cais</h4><p>Os vaga-lumes deslizam até esbarrar em algo. Use um para parar outro ao lado do barco e leve todos a bordo.</p></div></li><li><a href="../assets/match.jpg" class="shot" aria-label="Ampliar · Cristais"><img loading="lazy" src="../assets/match.jpg" alt="Cristais"></a>
+        <div><span aria-hidden="true">02</span><h4>Cristais</h4><p>Alinhe três cristais. Faça combinações em cascata para quebrar os selos da Treva antes que acabem as jogadas.</p></div></li><li><a href="../assets/wires.jpg" class="shot" aria-label="Ampliar · Ilumine a rua"><img loading="lazy" src="../assets/wires.jpg" alt="Ilumine a rua"></a>
+        <div><span aria-hidden="true">03</span><h4>Ilumine a rua</h4><p>Gire os fios e ligue caminhos da mesma cor. Acenda os postes para que os moradores encontrem o caminho de casa.</p></div></li></ol>
+</article>
+<article class="game lumi-game river" id="beacon-spark" aria-labelledby="beacon-spark-title">
+<div class="gallery">
+<button type="button" class="poster" aria-label="Ampliar a ilustração de Lumi">
+<span class="panel river-cover" data-title="Rio de Vidro"><img loading="lazy" src="../assets/beacon.png" alt="Lumi com uma lanterna no Rio de Vidro"></span>
+<span class="panel board" hidden data-title="Correntes da Escuridão"><img loading="lazy" src="../assets/chains.webp" alt="Anéis com travas"></span>
+<span class="panel board" hidden data-title="Fluxo de Vaga-lumes"><img loading="lazy" src="../assets/flow.webp" alt="Desenho formado por vaga-lumes coloridos"></span>
+</button></div>
+<div class="info"><span class="chapter">Capítulo 02</span>
+<h3 id="beacon-spark-title">Lumi <em>e a Centelha do Farol</em></h3>
+<p>A Escuridão tomou o farol, e as vilas do Rio de Vidro ficaram às escuras. Navegue com Lumi, um pequeno guardião com uma lanterna, e devolva a luz rua por rua.</p><div class="actions">
+<a class="store" aria-label="Google Play · Lumi e a Centelha do Farol" href="https://play.google.com/store/apps/details?id=com.at.lumi_beacon_spark&amp;utm_source=studio_site&amp;utm_campaign=catalog_pt">Google Play</a>
+<a class="about" aria-label="Ver jogo · Lumi e a Centelha do Farol" href="beacon-spark/index.html">Ver jogo</a></div></div>
+<ol class="puzzles"><li><a href="../assets/chains.webp" class="shot" aria-label="Ampliar · Correntes da Escuridão"><img loading="lazy" src="../assets/chains.webp" alt="Correntes da Escuridão"></a>
+        <div><span aria-hidden="true">01</span><h4>Correntes da Escuridão</h4><p>Gire os anéis para alinhar as aberturas com as travas e libertar os vaga-lumes.</p></div></li><li><a href="../assets/pillars.webp" class="shot" aria-label="Ampliar · Pilares de Cristal"><img loading="lazy" src="../assets/pillars.webp" alt="Pilares de Cristal"></a>
+        <div><span aria-hidden="true">02</span><h4>Pilares de Cristal</h4><p>Mova grupos de cristais da mesma cor entre os pilares. Reúna cada cor em um só pilar para abrir caminho para o barco.</p></div></li><li><a href="../assets/flow.webp" class="shot" aria-label="Ampliar · Fluxo de Vaga-lumes"><img loading="lazy" src="../assets/flow.webp" alt="Fluxo de Vaga-lumes"></a>
+        <div><span aria-hidden="true">03</span><h4>Fluxo de Vaga-lumes</h4><p>Lance vaga-lumes das filas. Eles iluminam as casas da sua cor e revelam a imagem aos poucos.</p></div></li></ol>
+</article>
+</section></div>
+<dialog class="zoom-shot" aria-label="Tela do jogo"><form method="dialog"><button aria-label="Fechar">×</button></form><img alt=""></dialog>
+<script>
+const zoomShot=document.querySelector('.zoom-shot');
+for(const shot of document.querySelectorAll('.shot')) shot.onclick=e=>{
+  if(!zoomShot.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();
+  const image=zoomShot.querySelector('img');
+  zoomShot.classList.toggle("wide-shot",!!shot.closest(".pip-rescue"));
+  image.src=shot.href;image.alt=shot.querySelector('img').alt;
+  zoomShot.showModal();
+};
+zoomShot.onclick=e=>{if(e.target===zoomShot)zoomShot.close()};
+</script><dialog class="access" aria-labelledby="access-name">
+<form method="dialog"><button aria-label="Fechar">×</button></form>
+<h2 id="access-name">Lumi e a Centelha do Farol</h2>
+<p>Use a conta do Google com a qual você entrou no teste. Se não tiver acesso, confira os jogos públicos do estúdio.</p>
+<a class="test-link">Abrir no Google Play ↗</a>
+<a href="https://play.google.com/store/apps/developer?id=Tatarenko+Andreii">Todos os jogos do estúdio ↗</a></dialog>
+<script>
+const accessPanel=document.querySelector('.access'), sparkLink=document.querySelector('a[href*="id=com.at.lumi_beacon_spark"]');
+accessPanel.querySelector('.test-link').href=sparkLink.href;
+sparkLink.setAttribute('aria-haspopup','dialog');
+sparkLink.onclick=e=>{
+  if(!accessPanel.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();accessPanel.showModal();
+};
+</script>
+<dialog class="viewer" aria-labelledby="picture-caption">
+<button type="button" class="close" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div class="full"></div>
+<div class="controls">
+<button type="button" class="prev" aria-label="Ilustração anterior"><svg aria-hidden="true" viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#go"/></svg></button>
+<p id="picture-caption" aria-live="polite"></p>
+<button type="button" class="next" aria-label="Próxima ilustração"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#go"/></svg></button>
+</div>
+</dialog>
+
+</div>
+<footer id="support"><div class="wrap"><section><h2>Suporte</h2><p>Informe o nome do jogo, o modelo do celular e descreva o problema. Não envie dados pessoais.</p><a class="contact" href="mailto:piplumi@blaugrananews.com">Falar com o suporte</a></section><section><h2>Documentos dos jogos</h2>
+<div class='policy'><b>Little Coloring: Animais</b> <a href="https://andreiiy.github.io/little-coloring-privacy/">Política de privacidade <bdi dir="ltr">(EN / RU)</bdi></a> · <a href="https://andreiiy.github.io/little-coloring-privacy/terms/">Termos de uso <bdi dir="ltr">(EN / RU)</bdi></a></div><div class='policy'><b>Little Coloring: Casa</b> <a href="https://andreiiy.github.io/little-coloring-privacy/home-appliances/">Política de privacidade <bdi dir="ltr">(EN / RU)</bdi></a> · <a href="https://andreiiy.github.io/little-coloring-privacy/terms/">Termos de uso <bdi dir="ltr">(EN / RU)</bdi></a></div><div class='policy'><b>Lumi e a Luz Guia</b> <a href="https://andreiiy.github.io/little-coloring-privacy/little-lights/">Política de privacidade <bdi dir="ltr">(EN / RU)</bdi></a> · <a href="https://andreiiy.github.io/little-coloring-privacy/little-lights/terms/">Termos de uso <bdi dir="ltr">(EN / RU)</bdi></a></div><div class='policy'><b>Lumi e a Centelha do Farol</b> <a href="https://andreiiy.github.io/little-coloring-privacy/lumi-beacon-spark/">Política de privacidade <bdi dir="ltr">(EN / RU)</bdi></a> · <a href="https://andreiiy.github.io/little-coloring-privacy/lumi-beacon-spark/terms/">Termos de uso <bdi dir="ltr">(EN / RU)</bdi></a></div></section>
+<small>© 2026 Pip &amp; Lumi Games. All rights reserved.</small></div></footer>
+</div></main>
+<script>
+const world=document.querySelector('.world'),story=document.querySelector('#story'),initial=story.textContent;
+for(const b of document.querySelectorAll('.buttons [data-state]'))b.onclick=()=>{
+ const active=world.classList.toggle(b.dataset.state);
+ b.setAttribute('aria-pressed',String(active));
+ const c=world.classList.contains('color'),l=world.classList.contains('light');
+ b.textContent=b.dataset.state==='color'?(c?"Ver contornos":"Dar cor"):(l?"Apagar luzes":"Acender luzes");
+ story.textContent=c&&l?"O prado floresceu e a vila está iluminada. Escolha um jogo!":c?"Pip devolveu as cores ao prado. Vamos ajudar Lumi a acender as luzes?":l?"A vila está iluminada! Vamos colorir o prado de Pip?":initial;
+};
+const viewer=document.querySelector('.viewer'),full=viewer.querySelector('.full'),caption=viewer.querySelector('p');
+let movePicture;
+function swipe(element,move){
+  let start;
+  element.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  element.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6){
+      if(e.cancelable)e.preventDefault();
+      move(dx>0?-1:1);
+    }
+  });
+}
+function navigate(e,move){
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    move(e.key==='ArrowLeft'?-1:1);
+  }
+}
+viewer.querySelector('.close').onclick=()=>viewer.close();
+viewer.querySelector('.prev').onclick=()=>movePicture(-1);
+viewer.querySelector('.next').onclick=()=>movePicture(1);
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onkeydown=e=>navigate(e,movePicture);
+swipe(full,step=>movePicture(step));
+function icon(id){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>';
+}
+for(const article of document.querySelectorAll('.game')){
+  const poster=article.querySelector('.poster'),gallery=article.querySelector('.gallery');
+  const slides=Array.from(poster.querySelectorAll('.panel'));
+  const thumbs=document.createElement('div');
+  thumbs.className='thumbs';
+  thumbs.setAttribute('role','group');
+  thumbs.setAttribute('aria-label',"Ilustrações · "+article.querySelector('h3').textContent);
+  gallery.append(thumbs);
+  poster.insertAdjacentHTML('beforeend','<span class="expand">'+icon('zoom')+'</span>');
+  article.querySelector('.about').insertAdjacentHTML('beforeend',icon('go'));
+  article.querySelector('.store').insertAdjacentHTML('beforeend',icon('out'));
+  const buttons=slides.map((slide,i)=>{
+    const b=document.createElement('button'),small=slide.cloneNode(true);
+    b.type='button';b.className='thumb';b.setAttribute('aria-label',slide.dataset.title);b.title=slide.dataset.title;
+    small.hidden=false;small.setAttribute('aria-hidden','true');
+    b.append(small);thumbs.append(b);
+    b.onclick=()=>select(i);
+    return b;
+  });
+  let index=0;
+  function showLarge(){
+    full.replaceChildren(slides[index].cloneNode(true));
+    const count=document.createElement('small');
+    count.textContent=(index+1)+" de "+slides.length;
+    caption.replaceChildren(slides[index].dataset.title,count);
+  }
+  function select(next){
+    index=(next+slides.length)%slides.length;
+    slides.forEach((p,i)=>{p.hidden=index!==i;buttons[i].setAttribute('aria-pressed',String(index===i))});
+    poster.setAttribute('aria-label',"Ampliar · "+slides[index].dataset.title);
+    if(viewer.open)showLarge();
+  }
+  const move=step=>select(index+step);
+  poster.onclick=()=>{movePicture=move;showLarge();viewer.showModal()};
+  gallery.onkeydown=e=>navigate(e,step=>{
+    move(step);
+    if(thumbs.contains(document.activeElement))buttons[index].focus({preventScroll:true});
+  });
+  swipe(poster,move);
+  select(0);
+}
+
+</script>
+<script>if(location.protocol.startsWith('http'))for(const a of document.links)if(a.origin===location.origin && a.pathname.endsWith('/index.html'))a.pathname=a.pathname.slice(0,-10)</script>
+<script>
+const languageMenu=document.querySelector('.locale select');
+languageMenu.addEventListener('change',()=>{
+ const url=new URL(languageMenu.value,location.href);
+ if(location.protocol.startsWith('http'))url.pathname=url.pathname.replace(/index[.]html$/,'');
+ url.hash=location.hash;
+ location.assign(url.href);
+});
+window.addEventListener('pageshow',()=>languageMenu.value=languageMenu.querySelector('[selected]').value);
+</script></body></html>
